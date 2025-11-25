@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Bootstrap Website - Starter Template</title>
+    <title>Modern Bootstrap - Redesigned Template</title>
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
       rel="stylesheet"
@@ -12,149 +12,525 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
     />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
       :root {
-        --primary: #ff6b6b;
-        --secondary: #ff8e53;
-        --accent: #4ecdc4;
-        --light: #f8f9fa;
-        --dark: #212529;
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --secondary: #8b5cf6;
+        --accent: #10b981;
+        --light: #f8fafc;
+        --dark: #0f172a;
+        --gray: #94a3b8;
+        --light-gray: #e2e8f0;
       }
       
       body {
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        padding-top: 56px;
-        background-color: #f9fafb;
+        font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding-top: 80px;
+        background-color: var(--light);
+        color: var(--dark);
+        line-height: 1.6;
+      }
+      
+      h1, h2, h3, h4, h5, h6 {
+        font-weight: 700;
       }
       
       .navbar {
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        padding: 15px 0;
+      }
+      
+      .navbar-brand {
+        font-weight: 700;
+        color: var(--primary) !important;
+      }
+      
+      .navbar-brand i {
+        color: var(--primary);
+      }
+      
+      .nav-link {
+        font-weight: 500;
+        color: var(--dark) !important;
+        padding: 8px 15px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+      
+      .nav-link:hover, .nav-link.active {
+        background-color: rgba(99, 102, 241, 0.1) !important;
+        color: var(--primary) !important;
       }
       
       .hero {
-        background: linear-gradient(135deg, var(--primary), var(--accent));
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
         color: white;
-        padding: 80px 0;
-        border-radius: 0 0 20px 20px;
-        margin-bottom: 40px;
+        padding: 100px 0;
+        border-radius: 0 0 40px 40px;
+        margin-bottom: 60px;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      
+      .hero::after {
+        content: "";
+        position: absolute;
+        bottom: -80px;
+        left: -50px;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+      
+      .hero h1 {
+        font-size: 3.5rem;
+        line-height: 1.2;
+        margin-bottom: 25px;
+      }
+      
+      .hero p {
+        font-size: 1.25rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin-bottom: 30px;
+      }
+      
+      .btn {
+        border-radius: 12px;
+        padding: 12px 28px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      }
+      
+      .btn-primary {
+        background-color: white;
+        color: var(--primary);
+        border: none;
+      }
+      
+      .btn-primary:hover {
+        background-color: var(--light);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      }
+      
+      .btn-outline-light {
+        background: transparent;
+        border-color: white;
+        color: white;
+      }
+      
+      .btn-outline-light:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-3px);
       }
       
       .feature-card {
-        transition: transform 0.3s, box-shadow 0.3s;
+        transition: all 0.4s ease;
         height: 100%;
         border: none;
-        border-radius: 10px;
+        border-radius: 20px;
         overflow: hidden;
+        background: white;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
       }
       
       .feature-card:hover {
         transform: translateY(-10px);
-        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        box-shadow: 0 15px 40px rgba(99, 102, 241, 0.25);
       }
       
       .feature-icon {
-        background: rgba(255, 107, 107, 0.1);
-        width: 70px;
-        height: 70px;
+        width: 80px;
+        height: 80px;
         display: flex;
         align-items: center;
         justify-content: center;
-        border-radius: 50%;
-        margin: 0 auto 20px;
-        font-size: 28px;
+        border-radius: 20px;
+        margin: 0 auto 25px;
+        font-size: 32px;
+        background: rgba(99, 102, 241, 0.1);
         color: var(--primary);
       }
       
+      .feature-card h3 {
+        margin-bottom: 20px;
+        color: var(--dark);
+      }
+      
+      .feature-card p {
+        color: var(--gray);
+        margin-bottom: 25px;
+        flex-grow: 1;
+      }
+      
+      .feature-card a {
+        color: var(--primary);
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+      }
+      
+      .feature-card a:hover {
+        color: var(--primary-dark);
+        gap: 12px;
+      }
+      
       .testimonial-card {
-        border: 1px solid #e9ecef;
-        border-radius: 10px;
-        padding: 25px;
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
         height: 100%;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        position: relative;
+        border: none;
+      }
+      
+      .testimonial-card::before {
+        content: """;
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        font-size: 80px;
+        color: rgba(99, 102, 241, 0.1);
+        font-family: Georgia, serif;
+        line-height: 1;
       }
       
       .avatar {
-        width: 60px;
-        height: 60px;
+        width: 70px;
+        height: 70px;
         border-radius: 50%;
         object-fit: cover;
-        margin: 0 auto 15px;
+        margin: 0 auto 20px;
         display: block;
+        border: 3px solid var(--light-gray);
       }
       
-      .btn-primary {
-        background-color: var(--primary);
-        border-color: var(--primary);
+      .testimonial-card p {
+        font-style: italic;
+        color: var(--dark);
+        margin-bottom: 25px;
+        position: relative;
+        z-index: 2;
       }
       
-      .btn-primary:hover {
-        background-color: var(--secondary);
-        border-color: var(--secondary);
+      .testimonial-card h5 {
+        color: var(--primary);
+        margin-bottom: 5px;
       }
       
-      .footer {
-        background-color: var(--dark);
-        color: white;
-        padding: 50px 0 20px;
-        margin-top: 60px;
-      }
-      
-      .social-icon {
-        width: 40px;
-        height: 40px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background-color: rgba(255,255,255,0.1);
-        border-radius: 50%;
-        margin: 0 5px;
-        transition: all 0.3s;
-      }
-      
-      .social-icon:hover {
-        background-color: var(--primary);
-        transform: translateY(-3px);
+      .testimonial-card .text-muted {
+        color: var(--gray) !important;
+        font-size: 0.9rem;
       }
       
       .section-title {
         position: relative;
         padding-bottom: 15px;
-        margin-bottom: 30px;
+        margin-bottom: 40px;
         font-weight: 700;
+        text-align: center;
       }
       
       .section-title:after {
         content: '';
         position: absolute;
         bottom: 0;
-        left: 0;
-        width: 60px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
         height: 4px;
         background: var(--primary);
         border-radius: 2px;
       }
       
+      .section-subtitle {
+        color: var(--gray);
+        max-width: 600px;
+        margin: 0 auto 20px;
+      }
+      
       .stats {
-        background-color: white;
-        padding: 20px;
-        border-radius: 10px;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
         text-align: center;
-        margin-bottom: 20px;
+        margin-bottom: 25px;
+        transition: all 0.3s ease;
+        border: 1px solid var(--light-gray);
+      }
+      
+      .stats:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(99, 102, 241, 0.2);
+        border-color: rgba(99, 102, 241, 0.3);
       }
       
       .stats i {
-        font-size: 30px;
+        font-size: 36px;
         color: var(--primary);
         margin-bottom: 15px;
+        background: rgba(99, 102, 241, 0.1);
+        width: 70px;
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
       }
+      
+      .stats h3 {
+        color: var(--dark);
+        margin-bottom: 10px;
+        font-size: 1.8rem;
+      }
+      
+      .stats p {
+        color: var(--gray);
+        margin: 0;
+      }
+      
+      .cta-section {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 30px;
+        padding: 60px 0;
+        margin: 80px 0;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .cta-section::before {
+        content: "";
+        position: absolute;
+        top: -100px;
+        right: -100px;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      
+      .cta-section::after {
+        content: "";
+        position: absolute;
+        bottom: -150px;
+        left: -100px;
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      
+      .cta-content {
+        position: relative;
+        z-index: 2;
+        color: white;
+        text-align: center;
+      }
+      
+      .cta-content h2 {
+        font-size: 2.8rem;
+        margin-bottom: 20px;
+      }
+      
+      .cta-content p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto 30px;
+      }
+      
+      .footer {
+        background: var(--dark);
+        color: white;
+        padding: 80px 0 40px;
+        margin-top: 60px;
+      }
+      
+      .footer h4, .footer h5 {
+        color: white;
+        margin-bottom: 25px;
+        position: relative;
+      }
+      
+      .footer h4:after, .footer h5:after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 40px;
+        height: 3px;
+        background: var(--primary);
+        border-radius: 2px;
+      }
+      
+      .footer p {
+        color: var(--gray);
+        line-height: 1.8;
+      }
+      
+      .social-icon {
+        width: 45px;
+        height: 45px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        margin: 0 6px 10px;
+        transition: all 0.3s;
+        color: white;
+        text-decoration: none;
+        font-size: 18px;
+      }
+      
+      .social-icon:hover {
+        background-color: var(--primary);
+        transform: translateY(-5px);
+        color: white;
+      }
+      
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+      
+      .footer-links li {
+        margin-bottom: 12px;
+      }
+      
+      .footer-links a {
+        color: var(--gray);
+        text-decoration: none;
+        transition: all 0.3s;
+        display: inline-block;
+      }
+      
+      .footer-links a:hover {
+        color: white;
+        padding-left: 5px;
+      }
+      
+      .newsletter input {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        border-radius: 10px;
+        padding: 12px 20px;
+        width: 100%;
+      }
+      
+      .newsletter input::placeholder {
+        color: var(--gray);
+      }
+      
+      .newsletter .btn {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        margin-top: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      }
+      
+      .newsletter .btn:hover {
+        background: var(--primary-dark);
+        transform: translateY(-3px);
+      }
+      
+      .copyright {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 30px;
+        margin-top: 50px;
+        color: var(--gray);
+        font-size: 0.95rem;
+      }
+      
+      /* Responsive adjustments */
+      @media (max-width: 992px) {
+        .hero h1 {
+          font-size: 2.8rem;
+        }
+        
+        .cta-content h2 {
+          font-size: 2.2rem;
+        }
+      }
+      
+      @media (max-width: 768px) {
+        body {
+          padding-top: 70px;
+        }
+        
+        .hero {
+          padding: 70px 0;
+          border-radius: 0 0 30px 30px;
+        }
+        
+        .hero h1 {
+          font-size: 2.3rem;
+        }
+        
+        .cta-content h2 {
+          font-size: 1.8rem;
+        }
+      }
+      
+      /* Animation for features */
+      @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+      }
+      
+      .feature-icon {
+        animation: float 3s ease-in-out infinite;
+      }
+      
+      .feature-card:nth-child(2) .feature-icon { animation-delay: 0.2s; }
+      .feature-card:nth-child(3) .feature-icon { animation-delay: 0.4s; }
+      .feature-card:nth-child(4) .feature-icon { animation-delay: 0.6s; }
+      .feature-card:nth-child(5) .feature-icon { animation-delay: 0.8s; }
+      .feature-card:nth-child(6) .feature-icon { animation-delay: 1s; }
     </style>
   </head>
   <body>
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <nav class="navbar navbar-expand-lg fixed-top">
       <div class="container">
         <a class="navbar-brand" href="#">
-          <i class="bi bi-bootstrap-fill me-2"></i>Bootstrap Starter
+          <i class="bi bi-bootstrap-fill me-2"></i>Modern Bootstrap
         </a>
         <button
           class="navbar-toggler"
@@ -193,14 +569,14 @@
     <section class="hero">
       <div class="container">
         <div class="row align-items-center">
-          <div class="col-lg-6">
+          <div class="col-lg-6 hero-content">
             <h1 class="display-4 fw-bold mb-4">Modern Bootstrap Starter Template</h1>
             <p class="lead mb-4">
               A responsive, mobile-first starter template with Bootstrap 5. 
               Ready to use for your next project with pre-built components.
             </p>
-            <div class="d-flex gap-3">
-              <button class="btn btn-light btn-lg px-4 py-2">
+            <div class="d-flex flex-wrap gap-3">
+              <button class="btn btn-primary btn-lg px-4 py-2">
                 Get Started <i class="bi bi-arrow-right ms-2"></i>
               </button>
               <button class="btn btn-outline-light btn-lg px-4 py-2">
@@ -249,7 +625,7 @@
       <div class="container">
         <div class="text-center mb-5">
           <h2 class="section-title">Amazing Features</h2>
-          <p class="text-muted">Everything you need to build modern web applications</p>
+          <p class="text-muted section-subtitle">Everything you need to build modern web applications</p>
         </div>
         
         <div class="row g-4">
@@ -318,18 +694,18 @@
     </section>
 
     <!-- Testimonials -->
-    <section class="py-5 bg-light">
+    <section class="py-5">
       <div class="container">
         <div class="text-center mb-5">
           <h2 class="section-title">What Our Users Say</h2>
-          <p class="text-muted">Don't just take our word for it - hear from our satisfied customers</p>
+          <p class="text-muted section-subtitle">Don't just take our word for it - hear from our satisfied customers</p>
         </div>
         
         <div class="row g-4">
           <div class="col-md-4">
             <div class="testimonial-card">
               <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="User" class="avatar">
-              <p class="mb-4">"This starter template saved me countless hours of development time. The components are well-designed and easy to customize."</p>
+              <p>"This starter template saved me countless hours of development time. The components are well-designed and easy to customize."</p>
               <h5 class="text-primary">Sarah Johnson</h5>
               <p class="text-muted mb-0">Frontend Developer</p>
             </div>
@@ -337,7 +713,7 @@
           <div class="col-md-4">
             <div class="testimonial-card">
               <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="User" class="avatar">
-              <p class="mb-4">"I've used several starter templates, but this one stands out for its clean code and comprehensive documentation."</p>
+              <p>"I've used several starter templates, but this one stands out for its clean code and comprehensive documentation."</p>
               <h5 class="text-primary">Michael Chen</h5>
               <p class="text-muted mb-0">Product Manager</p>
             </div>
@@ -345,7 +721,7 @@
           <div class="col-md-4">
             <div class="testimonial-card">
               <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User" class="avatar">
-              <p class="mb-4">"The responsive design works perfectly across all devices. My clients are impressed with the professional look and feel."</p>
+              <p>"The responsive design works perfectly across all devices. My clients are impressed with the professional look and feel."</p>
               <h5 class="text-primary">Emma Rodriguez</h5>
               <p class="text-muted mb-0">Web Designer</p>
             </div>
@@ -357,16 +733,18 @@
     <!-- Call to Action -->
     <section class="py-5">
       <div class="container">
-        <div class="bg-primary rounded-3 p-5 text-center text-white">
-          <h2 class="mb-4">Ready to get started?</h2>
-          <p class="lead mb-4">Join thousands of developers using our Bootstrap starter template</p>
-          <div class="d-flex justify-content-center gap-3">
-            <button class="btn btn-light btn-lg px-4 py-2">
-              Download Now
-            </button>
-            <button class="btn btn-outline-light btn-lg px-4 py-2">
-              View Documentation
-            </button>
+        <div class="cta-section">
+          <div class="cta-content">
+            <h2 class="mb-4">Ready to get started?</h2>
+            <p class="lead mb-4">Join thousands of developers using our Bootstrap starter template</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+              <button class="btn btn-light btn-lg px-4 py-2">
+                Download Now
+              </button>
+              <button class="btn btn-outline-light btn-lg px-4 py-2">
+                View Documentation
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -377,8 +755,8 @@
       <div class="container">
         <div class="row mb-5">
           <div class="col-lg-4 mb-4">
-            <h4 class="mb-4">Bootstrap Starter</h4>
-            <p>A modern, responsive starter template built with Bootstrap 5. Perfect for your next web project.</p>
+            <h4>Modern Bootstrap</h4>
+            <p>A modern, responsive starter template built with Bootstrap 5. Perfect for your next web project with clean design and optimized performance.</p>
             <div class="mt-4">
               <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
               <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
@@ -388,40 +766,53 @@
             </div>
           </div>
           <div class="col-lg-2 col-md-6 mb-4">
-            <h5 class="mb-4">Quick Links</h5>
-            <ul class="list-unstyled">
-              <li class="mb-2"><a href="#" class="text-white text-decoration-none">Home</a></li>
-              <li class="mb-2"><a href="#" class="text-white text-decoration-none">Features</a></li>
-              <li class="mb-2"><a href="#" class="text-white text-decoration-none">Services</a></li>
-              <li class="mb-2"><a href="#" class="text-white text-decoration-none">Pricing</a></li>
-              <li class="mb-2"><a href="#" class="text-white text-decoration-none">Contact</a></li>
+            <h5>Quick Links</h5>
+            <ul class="footer-links">
+              <li><a href="#">Home</a></li>
+              <li><a href="#">Features</a></li>
+              <li><a href="#">Services</a></li>
+              <li><a href="#">Pricing</a></li>
+              <li><a href="#">Contact</a></li>
             </ul>
           </div>
           <div class="col-lg-2 col-md-6 mb-4">
-            <h5 class="mb-4">Resources</h5>
-            <ul class="list-unstyled">
-              <li class="mb-2"><a href="#" class="text-white text-decoration-none">Documentation</a></li>
-              <li class="mb-2"><a href="#" class="text-white text-decoration-none">Tutorials</a></li>
-              <li class="mb-2"><a href="#" class="text-white text-decoration-none">Blog</a></li>
-              <li class="mb-2"><a href="#" class="text-white text-decoration-none">Support</a></li>
-              <li class="mb-2"><a href="#" class="text-white text-decoration-none">Community</a></li>
+            <h5>Resources</h5>
+            <ul class="footer-links">
+              <li><a href="#">Documentation</a></li>
+              <li><a href="#">Tutorials</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Support</a></li>
+              <li><a href="#">Community</a></li>
             </ul>
           </div>
           <div class="col-lg-4 mb-4">
-            <h5 class="mb-4">Newsletter</h5>
+            <h5>Newsletter</h5>
             <p>Subscribe to our newsletter for the latest updates and offers.</p>
-            <div class="input-group mb-3">
+            <div class="newsletter">
               <input type="email" class="form-control" placeholder="Your email">
-              <button class="btn btn-light" type="button">Subscribe</button>
+              <button class="btn w-100">Subscribe</button>
             </div>
           </div>
         </div>
-        <div class="border-top border-secondary pt-4 text-center">
-          <p class="mb-0">&copy; 2025 Bootstrap Starter Template. All rights reserved.</p>
+        <div class="copyright text-center">
+          <p class="mb-0">&copy; 2025 Modern Bootstrap Template. All rights reserved.</p>
         </div>
       </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Add scroll effect to navbar
+      window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+          navbar.style.padding = '10px 0';
+          navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+        } else {
+          navbar.style.padding = '15px 0';
+          navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.08)';
+        }
+      });
+    </script>
   </body>
 </html>
